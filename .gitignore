@@ -1,0 +1,11 @@
+secrets.yaml
+.storage/
+.cloud/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.pem
+*.key
+.env
+CLAUDE.local.md
