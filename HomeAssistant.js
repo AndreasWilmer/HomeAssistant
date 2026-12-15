@@ -1416,7 +1416,7 @@
       schema: [entityField("entity", "sensor", true), textField("name"), iconField("icon"),
         entityField("status_entity", "sensor"), entityField("uptime_entity", "sensor"),
         entityField("cpu_entity", "sensor"), entityField("graph_entity", "sensor"),
-        entityField("update_entity", "binary_sensor"), entityField("restart_entity", "button"),
+        entityField("update_entity", ["update", "binary_sensor"]), entityField("restart_entity", "button"),
         selectField("second_row", ["status", "uptime"]), textField("hold_text")],
       stub: (hass) => ({ entity: findEntity(hass, "sensor"), name: "Access Point" }),
     },

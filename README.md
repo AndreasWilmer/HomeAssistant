@@ -14,6 +14,8 @@ The preview images are rendered from the card code with example data. They are n
 3. Install **AW Cards** and reload the browser.
 4. Add a card to a dashboard and search for **AW**.
 
+Step by step, including the move from button-card templates: [HACS integration guide](docs/INTEGRATION.md).
+
 ## Overview
 
 | Group | Cards |
