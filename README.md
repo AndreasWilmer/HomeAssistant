@@ -6,8 +6,71 @@ Custom cards and `button-card` templates for Home Assistant (dark theme).
 
 - [button-card](https://github.com/custom-cards/button-card)
 
-## Templates
+## Custom cards (HACS)
 
+All cards are wrappers around `button-card`. No templates have to be copied into the dashboard.
+
+### Installation
+
+1. In HACS install **button-card**. Depending on the cards you use, also install
+   [mini-graph-card](https://github.com/kalkih/mini-graph-card) (graphs),
+   [card-mod](https://github.com/thomasloven/lovelace-card-mod) (graph styling) and
+   [custom-brand-icons](https://github.com/elax46/custom-brand-icons) (`phu:` icons, Sonos card).
+2. HACS, three-dot menu, **Custom repositories**: add `https://github.com/AndreasWilmer/HomeAssistant`, type **Dashboard**.
+3. Install **AW Cards** and reload the browser.
+4. Add a card to a dashboard and search for **AW**. Every card has a visual editor.
+
+### Cards
+
+| Type (`custom:...`) | Required | Optional |
+|---|---|---|
+| `aw-climate-row-card` | `temp_entity`, `hum_entity` | `name`, `icon`, `variant` (`bar`, `gradient`) |
+| `aw-room-glow-card` | `temp_entity`, `hum_entity` | `room_name`, `animation` |
+| `aw-room-graph-card` | `temp_entity`, `hum_entity` | `room_name`, `hum_alert` (55), `large` |
+| `aw-room-pill-card` | `temp_entity`, `hum_entity` | `room_name`, `hours_to_show` (24) |
+| `aw-thermostat-card` | `entity` (climate) | `name`, `temp_entity`, `hum_entity`, `up_script`, `down_script`, `step` (0.5) |
+| `aw-door-indicator-card` | `entity` | `name` |
+| `aw-waterleak-card` | `entity` | `location`, `battery_entity`, `leak_text`, `ok_text` |
+| `aw-sonos-player-card` | `entity` | `speaker_name`, `icon` |
+| `aw-appliance-card` | `entity` | `name`, `icon`, `power_entity`, `state_entity`, `phase_entity`, `finish_entity` |
+| `aw-energy-card` | `entity` | `pv_entity`, `period` (`day`, `month`, `year`), `label` |
+| `aw-nas-header-card` | `entity` | `name`, `icon` |
+| `aw-nas-metric-card` | `entity` | `name`, `icon`, `sub_text`, `warn_above` (80) |
+| `aw-nas-disk-card` | `temp_entity` | `label`, `bad_sectors_entity`, `model_entity`, `serial_entity`, `temp_limit` (55), `bad_limit` (1), `icon` |
+| `aw-nas-ssd-card` | `temp_entity` | same as disk, `temp_limit` 60, `bad_limit` 10 |
+| `aw-unifi-card` | `entity` | `name`, `icon`, `status_entity`, `uptime_entity`, `cpu_entity`, `graph_entity`, `update_entity`, `restart_entity`, `second_row` (`status`, `uptime`), `hold_text` |
+| `aw-updates-card` | none | |
+| `aw-action-button-card` | `service` | `name`, `entity`, `icon`, `icon_color`, `confirm_text`, `highlight_updates` |
+| `aw-status-card` | `entity` | `name`, `icon`, `line1_label`, `line1_entity`, `line2_label`, `line2_entity`, `warn_above`, `graph` |
+
+### Examples
+
+```yaml
+type: custom:aw-nas-disk-card
+label: Disk 1
+temp_entity: sensor.example_disk_1_temperature
+bad_sectors_entity: sensor.example_disk_1_bad_sectors
+model_entity: sensor.example_disk_1_model
+serial_entity: sensor.example_disk_1_serial
+```
+
+```yaml
+type: custom:aw-energy-card
+entity: sensor.example_washer_today
+pv_entity: sensor.example_washer_pv_today
+period: day
+```
+
+```yaml
+type: custom:aw-action-button-card
+name: Update All
+icon: mdi:update
+service: input_button.press
+entity: input_button.example_update_all
+highlight_updates: true
+```
+
+## Templates
 ### climate_row
 
 Compact row with room name, temperature, humidity and a humidity bar.
